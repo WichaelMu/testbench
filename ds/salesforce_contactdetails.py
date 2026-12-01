@@ -34,7 +34,7 @@ def flatten_msk_incoming_event (event):
 def mimic_kafka_event (data):
     encoded = {
         'records': {
-            'nonprod.domain.v1.student.contact_details-0': [
+            'nonprod.domain.v1.student.contact_details-100': [
                 {
                     'topic': 'nonprod.domain.v1.student.contact_details',
                     'offset': 0,
@@ -63,12 +63,15 @@ def mimic_kafka_event (data):
 
     return encoded
 
-def exec ():
-    context = {}
+class LambdaContext:
+    def get_remaining_time_in_millis (self):
+        return 1800 * 1000
 
+def exec ():
     encoded = dsc.load_json ('inputs/salesforce/null.json')
     event   = mimic_kafka_event (encoded)
 
+    context = LambdaContext ()
     return_value = sconn.lambda_handler (event, context)
     print (return_value)
 

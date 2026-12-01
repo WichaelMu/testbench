@@ -205,13 +205,13 @@ def delete_all_salesforce_records (salesforce_context_object, object_api_name):
         if (confirmation != str (record_count)):
             raise ValueError ('Record count did not match; no records were deleted.')
 
-        salesforce_client = create_simple_salesforce_client (
+        salesforce_client = sf.create_simple_salesforce_client (
             salesforce_context_object['InstanceUrl'],
             salesforce_context_object['AccessToken'],
             salesforce_context_object['ApiVersion']
         )
 
-        salesforce_object = get_simple_salesforce_object (
+        salesforce_object = sf.get_simple_salesforce_object (
             salesforce_client.bulk,
             object_api_name
         )
@@ -292,3 +292,17 @@ def get_sf_limits (sf_context_object):
         'Consumed': bulk['Max'] - bulk['Remaining'],
         'DailyApiRequests': normalise_ordered_dict (limits['DailyApiRequests'])
     }
+
+def get_qobject (sf_context_object, qobject):
+    instance_url = sf_context_object['InstanceUrl']
+    access_token = sf_context_object['AccessToken']
+    api_version  = sf_context_object['ApiVersion']
+
+    sf_client = sf.create_simple_salesforce_client (
+        instance_url,
+        access_token,
+        api_version
+    )
+
+    sf_qobject = getattr (sf_client, qobject)
+    return sf_qobject

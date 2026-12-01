@@ -52,10 +52,19 @@ def get_sf_object_count (sf_qobject, sf_context_object):
 
 def exec ():
     sf_context = salesforce_context ('')
-    qobject = 'GroupMembership__c'
+    qobject = 'Account'
 
     # get_sf_object_count (qobject, sf_context)
     # get_limits (sf_context)
+    # return
+
+    r = tsf.delete_all_salesforce_records (sf_context, qobject)
+    print (r)
+    return
+
+    # acc = tsf.get_qobject (sf_context, qobject)
+    # print (tsf.normalise_ordered_dict (acc.describe ()))
+    # return
 
     fields = get_object_fields (sf_context, qobject)
 
@@ -66,7 +75,7 @@ def exec ():
         fields = fields,
         where_equals = {
         },
-        limit = 10000
+        limit = 5
     )
 
 if (__name__ == '__main__'):
