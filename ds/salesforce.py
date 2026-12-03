@@ -20,15 +20,15 @@ def salesforce_context (correlation_id):
         'ApiVersion': api_version
     }
 
-def get_object_rows (sf_context, **kwargs):
-    sf_result = tsf.get_salesforce_records (sf_context, **kwargs)
+def get_object_rows (sf_client, **kwargs):
+    sf_result = tsf.get_salesforce_records (sf_client, **kwargs)
     sf_records = sf_result['records']
 
     print (sf_records)
     return sf_records
 
-def get_object_fields (sf_context, object_api_name):
-    sf_result = tsf.sf.get_salesforce_object_fields (sf_context, object_api_name)
+def get_object_fields (sf_client, object_api_name):
+    sf_result = tsf.sf.get_salesforce_object_fields (sf_client, object_api_name)
     sf_fields = sf_result['fields']
 
     # print (sf_fields)
@@ -52,21 +52,22 @@ def get_sf_object_count (sf_qobject, sf_context_object):
 
 def exec ():
     sf_context = salesforce_context ('')
+    sf_client = tsf.sf.create_simple_salesforce_client (sf_context['InstanceUrl'], sf_context['AccessToken'], sf_context['ApiVersion'])
     qobject = 'Account'
 
     # get_sf_object_count (qobject, sf_context)
     # get_limits (sf_context)
     # return
 
-    r = tsf.delete_all_salesforce_records (sf_context, qobject)
-    print (r)
-    return
+    # r = tsf.delete_all_salesforce_records (sf_context, qobject)
+    # print (r)
+    # return
 
     # acc = tsf.get_qobject (sf_context, qobject)
     # print (tsf.normalise_ordered_dict (acc.describe ()))
     # return
 
-    fields = get_object_fields (sf_context, qobject)
+    fields = get_object_fields (sf_client, qobject)
 
     # fields_to_grab = [ 'UTS_Identifier__c', 'PreferredName__pc' ]
     get_object_rows (
@@ -74,6 +75,7 @@ def exec ():
         object_api_name = qobject,
         fields = fields,
         where_equals = {
+            'UTS_Identifier__c': '25826280'
         },
         limit = 5
     )
