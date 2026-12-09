@@ -39,8 +39,9 @@ def main ():
     context = engine.evaluate_mapping_context (lem_data, manifest, source)
 
     transformed = engine.run_mapping (lem_data, context, manifest, source)
+    print (transformed)
 
-    engine.consign_to_sinks (lem_data, context, manifest, transformed)
+    #engine.consign_to_sinks (lem_data, context, manifest, transformed)
 
 if (__name__ == '__main__'):
     main ()
